@@ -15,6 +15,7 @@ option_map = {
     1: "What is Python?",
     2: "What is Streamlit?",
     3: "What is a Snowflake git-backed workspace?",
+    4: "What is Cortex?",
 }
 
 # Create the pills widget for prompt selection
