@@ -1,10 +1,32 @@
 definition_version: 2
 entities:
-  streamlit_app:
+  dev:
     type: streamlit
-    main_file: streamlit_app.py
-    title: "streamlit_app"
+    meta:
+      use_mixins:
+        - streamlit_shared
+    identifier:
+      name: U2MDOI3ZIBU9AAI_
+      database: GIT_STREAMLIT_DEMO
+      schema: DEV
+    title: streamlit_app_dev
+  prod:
+    type: streamlit
+    meta:
+      use_mixins:
+        - streamlit_shared
+      role: ACCOUNTADMIN
+    identifier:
+      name: ''
+      database: GIT_STREAMLIT_DEMO
+      schema: PROD
+    title: streamlit_app_prod
+mixins:
+  streamlit_shared:
     artifacts:
       - pyproject.toml
       - streamlit_app.py
       - .streamlit/config.toml
+    query_warehouse: COMPUTE_WH
+    compute_pool: STREAMLIT_POOL
+    main_file: streamlit_app.py
